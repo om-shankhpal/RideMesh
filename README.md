@@ -299,6 +299,22 @@ npm run build
 
 The project's documented test baseline is **64 passing tests** across the three backend services (25 Location, 23 Ride, and 16 Match). Re-run the tests in your current checkout before relying on these counts.
 
+## Performance benchmarking
+
+Load-tested the local microservices using Grafana k6 with 20 virtual users and 30-second endpoint tests.
+
+| Workload | Throughput | P95 latency |
+|---|---:|---:|
+| Driver location updates | 179.19 req/s | 17.62 ms |
+| Nearby driver searches | 184.02 req/s | 12.00 ms |
+| Ride creation | 186.16 req/s | 10.35 ms |
+
+- **Reliability:** 0% unexpected errors and 0% timeouts across all three endpoint benchmarks.
+- **Concurrency integrity:** 0 duplicate active drivers and 0 orphan matched rides.
+- **Outbox processing:** 20 events successfully processed during the matching test.
+
+Results represent local benchmark runs, not production capacity.
+
 ## Demonstration workflow
 
 1. Open **Drivers** and add drivers with a vehicle type.

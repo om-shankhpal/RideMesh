@@ -1,0 +1,19 @@
+{
+  "name": "ridemesh-performance-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated k6 performance, load, and concurrency correctness test suite for RideMesh",
+  "type": "module",
+  "scripts": {
+    "seed": "node scripts/seed.mjs",
+    "cleanup:dry": "node scripts/cleanup.mjs --dry-run",
+    "cleanup": "node scripts/cleanup.mjs",
+    "verify:invariants": "node scripts/verify-invariants.mjs",
+    "reports": "node scripts/generate-reports.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.13.1",
+    "redis": "^4.7.0"
+  }
+}
+
